@@ -1,0 +1,108 @@
+@if (ast()) { @for (node of ast(); track $index) {
+<ngx-marked-node [ngxMarkedNode]="node" />
+} }
+
+<ng-template ngxMarkedTemplate="root" let-node>
+  <ng-container [ngxMarkedNode]="node" />
+</ng-template>
+
+<ng-template ngxMarkedTemplate="text" let-node> {{ node.text }} </ng-template>
+
+<ng-template ngxMarkedTemplate="heading" let-node>
+  @switch (node.depth) { @case (1) {
+  <h1 [ngxMarkedNode]="node"></h1>
+  } @case (2) {
+  <h2 [ngxMarkedNode]="node"></h2>
+  } @case (3) {
+  <h3 [ngxMarkedNode]="node"></h3>
+  } @case (4) {
+  <h4 [ngxMarkedNode]="node"></h4>
+  } @case (5) {
+  <h5 [ngxMarkedNode]="node"></h5>
+  } @case (6) {
+  <h6 [ngxMarkedNode]="node"></h6>
+  } }
+</ng-template>
+
+<ng-template ngxMarkedTemplate="blockquote" let-node>
+  <blockquote [ngxMarkedNode]="node"></blockquote>
+</ng-template>
+
+<ng-template ngxMarkedTemplate="br">
+  <br />
+</ng-template>
+
+<ng-template ngxMarkedTemplate="hr">
+  <hr />
+</ng-template>
+
+<ng-template ngxMarkedTemplate="image" let-node>
+  <img
+    [ngxMarkedNode]="node"
+    [src]="node.href"
+    [alt]="node.text"
+    [title]="node.title"
+  />
+</ng-template>
+
+<ng-template ngxMarkedTemplate="link" let-node>
+  <a [ngxMarkedNode]="node" [href]="node.href" [title]="node.title"
+    >{{ node.text }}</a
+  >
+</ng-template>
+
+<ng-template ngxMarkedTemplate="paragraph" let-node>
+  <p [ngxMarkedNode]="node"></p>
+</ng-template>
+
+<ng-template ngxMarkedTemplate="space">
+  <span>&nbsp;</span>
+</ng-template>
+
+<ng-template ngxMarkedTemplate="code" let-node>
+  <span style="color: red">UNSUPPORTED {{ node.type }} IMPLEMENT THIS!!! </span>
+</ng-template>
+
+<ng-template ngxMarkedTemplate="codespan" let-node>
+  <span style="color: red">UNSUPPORTED {{ node.type }} IMPLEMENT THIS!!! </span>
+</ng-template>
+
+<ng-template ngxMarkedTemplate="def">
+  <span></span>
+</ng-template>
+
+<ng-template ngxMarkedTemplate="del" let-node>
+  <del [ngxMarkedNode]="node"></del>
+</ng-template>
+
+<ng-template ngxMarkedTemplate="em" let-node>
+  <em [ngxMarkedNode]="node"></em>
+</ng-template>
+
+<ng-template ngxMarkedTemplate="escape" let-node>
+  <span style="color: red">UNSUPPORTED {{ node.type }} IMPLEMENT THIS!!! </span>
+</ng-template>
+
+<ng-template ngxMarkedTemplate="html" let-node>
+  <span style="color: red">UNSUPPORTED {{ node.type }} IMPLEMENT THIS!!! </span>
+</ng-template>
+
+<ng-template ngxMarkedTemplate="list" let-node>
+  @if (!node.ordered) {
+  <ul [ngxMarkedNode]="node"></ul>
+  } @if (node.ordered) {
+  <ol [ngxMarkedNode]="node" [start]="node.start"></ol>
+  }
+</ng-template>
+
+<ng-template ngxMarkedTemplate="list_item" let-node>
+  <li [ngxMarkedNode]="node"></li>
+</ng-template>
+
+<ng-template ngxMarkedTemplate="strong" let-node>
+  <strong [ngxMarkedNode]="node"></strong>
+</ng-template>
+
+<ng-template ngxMarkedTemplate="table" let-node>
+  <span style="color: red">UNSUPPORTED {{ node.type }} IMPLEMENT THIS!!! </span>
+</ng-template>

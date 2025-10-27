@@ -1,0 +1,13 @@
+{
+  "name": "ngx-marked",
+  "$schema": "../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "ngx-marked/src",
+  "prefix": "ngx",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    }
+  }
+}
